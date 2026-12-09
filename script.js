@@ -871,62 +871,30 @@ updateModeUI();
 applyStaticText();
 calculate(false);
 
+
 // ---------- Background Music Player ----------
 
 const backgroundMusic = document.getElementById("background-music");
-const musicPlayer = document.getElementById("music-player");
-const musicExpand = document.getElementById("music-expand");
-const musicCollapse = document.getElementById("music-collapse");
+
 const musicToggle = document.getElementById("music-toggle");
 const musicVolume = document.getElementById("music-volume");
 const musicStatus = document.getElementById("music-status");
+
+const musicPlayer = document.getElementById("music-player");
+const musicExpand = document.getElementById("music-expand");
+const musicCollapse = document.getElementById("music-collapse");
 
 const musicProgress = document.getElementById("music-progress");
 const musicCurrentTime = document.getElementById("music-current-time");
 const musicDuration = document.getElementById("music-duration");
 
-if (
-    musicPlayer &&
-    musicExpand &&
-    musicCollapse &&
-    backgroundMusic &&
-    musicToggle &&
-    musicVolume &&
-    musicStatus &&
-    musicProgress &&
-    musicCurrentTime &&
-    musicDuration
-) {
-    
-    // OPEN MUSIC PLAYER
+// Check that the music player exists
+if (backgroundMusic && musicToggle && musicVolume) {
 
-musicExpand.addEventListener("click", function () {
-    musicPlayer.classList.add("expanded");
-});
+    // Initial volume
+    backgroundMusic.volume = Number(musicVolume.value) || 0.25;
 
-// CLOSE MUSIC PLAYER
-
-musicCollapse.addEventListener("click", function () {
-    musicPlayer.classList.remove("expanded");
-});
-    
-    // EXPAND / COLLAPSE PLAYER
-
-musicExpand.addEventListener("click", function () {
-    const isExpanded = musicPlayer.classList.toggle("expanded");
-
-    musicExpand.textContent = isExpanded ? "▲" : "▼";
-
-    musicExpand.setAttribute(
-        "aria-label",
-        isExpanded ? "Collapse music player" : "Expand music player"
-    );
-
-    musicExpand.setAttribute("aria-expanded", String(isExpanded));
-});
-
-    backgroundMusic.volume = 0.25;
-
+    // Format time: 125 seconds -> 2:05
     function formatMusicTime(seconds) {
         if (!Number.isFinite(seconds)) {
             return "0:00";
@@ -938,8 +906,9 @@ musicExpand.addEventListener("click", function () {
         return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
     }
 
-    function updateMusicPlayer(isPlaying) {
-        musicToggle.classList.toggle("playing", isPlaying);
+    // Update the player appearance
+    function updateMusicUI() {
+        const isPlaying = !backgroundMusic.paused;
 
         musicToggle.textContent = isPlaying ? "⏸" : "▶";
 
@@ -948,69 +917,103 @@ musicExpand.addEventListener("click", function () {
             isPlaying ? "Pause music" : "Play music"
         );
 
-        musicStatus.textContent = isPlaying ? "Playing" : "Paused";
+        musicToggle.classList.toggle("playing", isPlaying);
+
+        if (musicStatus) {
+            musicStatus.textContent = isPlaying ? "Playing" : "Paused";
+        }
     }
 
-    // PLAY / PAUSE
+    // Expand music player
+    if (musicExpand && musicPlayer) {
+        musicExpand.addEventListener("click", function () {
+            musicPlayer.classList.add("expanded");
+        });
+    }
 
+    // Collapse music player
+    if (musicCollapse && musicPlayer) {
+        musicCollapse.addEventListener("click", function () {
+            musicPlayer.classList.remove("expanded");
+        });
+    }
+
+    // Play / Pause
     musicToggle.addEventListener("click", async function () {
+
         if (backgroundMusic.paused) {
+
             try {
                 await backgroundMusic.play();
-                updateMusicPlayer(true);
             } catch (error) {
-                musicStatus.textContent = "Unable to play music";
+                if (musicStatus) {
+                    musicStatus.textContent = "Unable to play music";
+                }
+
                 console.error("Music playback error:", error);
             }
+
         } else {
             backgroundMusic.pause();
-            updateMusicPlayer(false);
         }
+
+        updateMusicUI();
     });
 
-    // VOLUME
+    // Keep the button synchronized with the audio
+    backgroundMusic.addEventListener("play", updateMusicUI);
+    backgroundMusic.addEventListener("pause", updateMusicUI);
 
+    // Volume control
     musicVolume.addEventListener("input", function () {
         backgroundMusic.volume = Number(musicVolume.value);
     });
 
-    // LOAD SONG DURATION
-
+    // Audio duration loaded
     backgroundMusic.addEventListener("loadedmetadata", function () {
-        musicDuration.textContent = formatMusicTime(backgroundMusic.duration);
-        musicProgress.max = backgroundMusic.duration;
+
+        if (musicDuration) {
+            musicDuration.textContent =
+                formatMusicTime(backgroundMusic.duration);
+        }
+
+        if (musicProgress) {
+            musicProgress.max = backgroundMusic.duration;
+        }
     });
 
-    // UPDATE PROGRESS WHILE PLAYING
-
+    // Update progress bar and current time
     backgroundMusic.addEventListener("timeupdate", function () {
-        musicCurrentTime.textContent = formatMusicTime(
-            backgroundMusic.currentTime
-        );
 
-        if (Number.isFinite(backgroundMusic.duration)) {
+        if (musicCurrentTime) {
+            musicCurrentTime.textContent =
+                formatMusicTime(backgroundMusic.currentTime);
+        }
+
+        if (musicProgress && Number.isFinite(backgroundMusic.duration)) {
             musicProgress.max = backgroundMusic.duration;
             musicProgress.value = backgroundMusic.currentTime;
         }
     });
 
-    // SEEK FORWARD / BACKWARD
+    // Seek through the song
+    if (musicProgress) {
+        musicProgress.addEventListener("input", function () {
 
-    musicProgress.addEventListener("input", function () {
-        backgroundMusic.currentTime = Number(musicProgress.value);
-    });
+            backgroundMusic.currentTime =
+                Number(musicProgress.value);
 
-    // PLAYBACK EVENTS
+        });
+    }
 
-    backgroundMusic.addEventListener("ended", function () {
-        updateMusicPlayer(false);
-    });
+    // Initial UI state
+    updateMusicUI();
 
-    backgroundMusic.addEventListener("pause", function () {
-        updateMusicPlayer(false);
-    });
+    if (musicCurrentTime) {
+        musicCurrentTime.textContent = "0:00";
+    }
 
-    backgroundMusic.addEventListener("play", function () {
-        updateMusicPlayer(true);
-    });
+    if (musicDuration) {
+        musicDuration.textContent = "0:00";
+    }
 }
