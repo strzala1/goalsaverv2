@@ -6,7 +6,7 @@ GoalSaver v2 is a modern savings calculator that helps you plan your financial g
 
 ## 🌐 Live Demo
 
-**[Try GoalSaver v2](TWÓJ_LINK_DO_STRONY)**
+**[Try GoalSaver v2]((https://strzala1.github.io/goalsaverv2/)**
 
 ## ✨ Features
 
