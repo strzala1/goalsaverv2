@@ -27,10 +27,6 @@ GoalSaver v2 is a modern savings calculator that helps you plan your financial g
 - JavaScript
 - Local Storage API
 
-## 📸 Project Preview
-
-*Screenshots coming soon.*
-
 ## 🔮 Future Improvements
 
 - More customization options.
