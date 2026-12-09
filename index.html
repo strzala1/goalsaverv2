@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+
+    <title>GoalSaver v2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <a class="discord" href="https://discord.gg/Tq7aDUUKX" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord" data-i18n-aria-label="discordLabel" style="position: fixed; bottom: 20px; right: 20px; z-index: 100; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #5865F2; color: #FFFFFF; text-decoration: none; box-shadow: 0 6px 16px rgba(15, 26, 60, 0.25);">
+    <span class="sr-only" data-i18n="discordLabel">Join our Discord</span>
+    <svg viewBox="0 0 127.14 96.36" width="24" height="24" fill="currentColor" aria-hidden="true" style="width: 24px; height: 24px; display: block;">
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+    </svg>
+</a>
+
+    <header class="bar">
+        <div class="brand">
+            <span class="coin" aria-hidden="true"></span>
+            <span class="brand-name">GoalSaver</span>
+            <span class="brand-tag">v2</span>
+        </div>
+
+        <div class="controls">
+            <div class="select">
+                <label class="sr-only" for="language" data-i18n="languageLabel">Language</label>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="pl">Polski</option>
+                    <option value="nl">Nederlands</option>
+                </select>
+            </div>
+
+            <div class="select">
+                <label class="sr-only" for="currency" data-i18n="currencyLabel">Currency</label>
+                <select id="currency">
+                    <option value="EUR">€ EUR</option>
+                    <option value="USD">$ USD</option>
+                    <option value="PLN">zł PLN</option>
+                    <option value="GBP">£ GBP</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h1 class="headline" data-i18n="tagline">Plan your savings. Reach your goals.</h1>
+
+        <div class="grid">
+
+            <section class="panel" aria-labelledby="form-title">
+
+                <h2 class="panel-title" id="form-title" data-i18n="formTitle">Your numbers</h2>
+
+                <form id="calculator-form" novalidate>
+
+                    <fieldset class="mode">
+                        <legend data-i18n="modeLegend">What do you want to know?</legend>
+
+                        <div class="mode-options">
+                            <input type="radio" name="mode" id="mode-time" value="time" checked>
+                            <label for="mode-time" data-i18n="modeTime">When will I get there?</label>
+
+                            <input type="radio" name="mode" id="mode-deadline" value="deadline">
+                            <label for="mode-deadline" data-i18n="modeDeadline">How much per month?</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="pair">
+                        <div class="field">
+                            <label for="goal" data-i18n="goal">How much do you want to save?</label>
+                            <div class="control">
+                                <input type="number" id="goal" placeholder="0" min="0" step="any" inputmode="decimal">
+                                <span class="unit" data-currency-symbol aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="current" data-i18n="current">Already saved</label>
+                            <div class="control">
+                                <input type="number" id="current" placeholder="0" min="0" step="any" inputmode="decimal">
+                                <span class="unit" data-currency-symbol aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field" id="savings-group">
+                        <label for="savings" data-i18n="savings">How much do you save each month?</label>
+                        <div class="control">
+                            <input type="number" id="savings" placeholder="0" min="0" step="any" inputmode="decimal">
+                            <span class="unit" data-currency-symbol aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="deadline-group" hidden>
+                        <label for="deadline" data-i18n="deadline">Reach the goal by</label>
+                        <div class="control">
+                            <input type="month" id="deadline" placeholder="YYYY-MM">
+                        </div>
+                    </div>
+
+                    <div class="pair">
+                        <div class="field">
+                            <label for="income" data-i18n="income">Monthly income (net)</label>
+                            <div class="control">
+                                <input type="number" id="income" placeholder="0" min="0" step="any" inputmode="decimal">
+                                <span class="unit" data-currency-symbol aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="interest" data-i18n="interest">Annual interest rate (%)</label>
+                            <div class="control">
+                                <input type="number" id="interest" data-i18n-placeholder="interestPlaceholder" placeholder="e.g. 3.5" min="0" max="100" step="any" inputmode="decimal" aria-describedby="interest-hint">
+                                <span class="unit" aria-hidden="true">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="hint" id="interest-hint" data-i18n="interestHint">Optional. Leave empty if your savings earn no interest. Interest is added every month.</p>
+
+                    <p class="message" id="message" role="alert" hidden></p>
+
+                    <div class="actions">
+                        <button id="calculate" class="btn btn-primary" type="submit" data-i18n="calculate">Calculate</button>
+                        <button id="reset" class="btn btn-secondary" type="button" data-i18n="reset">Reset</button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="stage" id="stage" aria-labelledby="stage-title">
+
+                <h2 class="sr-only" id="stage-title" data-i18n="planTitle">Your plan</h2>
+
+                <div class="stage-top">
+
+                    <div class="jar-wrap" id="jar-wrap">
+                    <div class="rain" id="rain" aria-hidden="true"></div>
+                    <svg class="jar" id="jar" viewBox="0 0 120 150" role="img" aria-label="">
+                        <defs>
+                            <clipPath id="jar-clip">
+                                <rect x="14" y="26" width="80" height="116" rx="22"/>
+                            </clipPath>
+                        </defs>
+
+                        <rect class="jar-back" x="14" y="26" width="80" height="116" rx="22"/>
+
+                        <g clip-path="url(#jar-clip)">
+                            <g class="jar-fill" id="jar-fill">
+                                <path class="wave wave-back" d="M0 24 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V34 H0 Z"/>
+                                <path class="wave wave-front" d="M0 25 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V34 H0 Z"/>
+                                <rect x="0" y="26" width="120" height="130"/>
+                            </g>
+                        </g>
+
+                        <rect class="jar-outline" x="14" y="26" width="80" height="116" rx="22"/>
+                        <rect class="jar-outline" x="28" y="9" width="52" height="14" rx="5"/>
+                        <path class="jar-ticks" d="M100 55h8M100 84h8M100 113h8"/>
+                    </svg>
+                    </div>
+
+                    <div class="saved">
+                        <p class="saved-number" id="percent">0%</p>
+                        <p class="saved-label" data-i18n="progress">Saved so far</p>
+                    </div>
+
+                </div>
+
+                <div class="stage-content" id="stage-content">
+
+                    <div id="empty">
+                        <p class="empty-title" data-i18n="emptyTitle">Your plan will show up here</p>
+                        <p class="empty-text" data-i18n="emptyText">Fill in the form and press Calculate.</p>
+                    </div>
+
+                    <div id="plan" hidden>
+                        <p class="lead" id="lead"></p>
+                        <p class="value" id="value"></p>
+                        <p class="note" id="note" hidden></p>
+                        <dl class="details" id="details"></dl>
+                    </div>
+
+                </div>
+
+                <div class="fx" id="fx" aria-hidden="true"></div>
+                <p class="sr-only" id="announce" aria-live="polite"></p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="foot">
+        <p data-i18n="currencyNote">Changing the currency only changes the symbol. Amounts are not converted.</p>
+    </footer>
+
+        <p class="player-msg" id="player-msg" role="status" hidden></p>
+    </div>
+
+<!-- Music Player -->
+ 
+<div class="music-player">
+    <audio id="background-music" loop>
+        <source src="music.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle" type="button" aria-label="Play music">
+        ▶
+    </button>
+
+    <div class="music-info">
+        <span class="music-title">spazma - BABY LOA (ceskie divki) </span>
+        <span class="music-status" id="music-status">Paused</span>
+    </div>
+
+    <input
+        type="range"
+        id="music-volume"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.25"
+        aria-label="Music volume"
+    >
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
