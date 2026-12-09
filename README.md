@@ -4,6 +4,10 @@
 
 GoalSaver v2 is a modern savings calculator that helps you plan your financial goals, track your progress, and estimate how long it will take to reach your target.
 
+## 🌐 Live Demo
+
+**[Try GoalSaver v2](TWÓJ_LINK_DO_STRONY)**
+
 ## ✨ Features
 
 - 💸 **Savings Calculator** – calculate how long it will take to reach your savings goal.
@@ -22,13 +26,6 @@ GoalSaver v2 is a modern savings calculator that helps you plan your financial g
 - CSS3
 - JavaScript
 - Local Storage API
-
-## 🚀 Getting Started
-
-1. Download or clone this repository.
-2. Open `index.html` in your browser.
-3. Enter your savings goal and financial details.
-4. Calculate your savings plan!
 
 ## 📸 Project Preview
 
